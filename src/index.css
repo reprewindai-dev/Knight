@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #0b0f17;
+    color: #f1f5f9;
+    margin: 0;
+    padding: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  code,
+  pre,
+  .font-mono,
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Layered Pure-CSS Hardware Drafting Grids */
+.theme-grid-midnight {
+  background-color: #090d16;
+  background-image:
+    radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.08) 0%, rgba(9, 13, 22, 0) 62%),
+    radial-gradient(rgba(148, 163, 184, 0.22) 1px, transparent 1px),
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    20px 20px,
+    60px 60px,
+    60px 60px;
+}
+
+.theme-grid-obsidian {
+  background-color: #07080c;
+  background-image:
+    radial-gradient(circle at 50% 42%, rgba(245, 158, 11, 0.07) 0%, rgba(7, 8, 12, 0) 60%),
+    radial-gradient(rgba(226, 232, 240, 0.16) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    20px 20px,
+    60px 60px,
+    60px 60px;
+}
+
+.theme-grid-bg {
+  background-color: #0c1f1a;
+  background-image:
+    radial-gradient(circle at 50% 42%, rgba(52, 211, 153, 0.1) 0%, rgba(12, 31, 26, 0) 62%),
+    radial-gradient(rgba(167, 243, 208, 0.2) 1px, transparent 1px),
+    linear-gradient(to right, rgba(167, 243, 208, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 243, 208, 0.07) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    20px 20px,
+    60px 60px,
+    60px 60px;
+}
+
+.theme-grid-blueprint {
+  background-color: #0b1628;
+  background-image:
+    radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.14) 0%, rgba(11, 22, 40, 0) 65%),
+    radial-gradient(rgba(186, 230, 253, 0.24) 1px, transparent 1px),
+    linear-gradient(to right, rgba(125, 211, 252, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(125, 211, 252, 0.09) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    20px 20px,
+    60px 60px,
+    60px 60px;
+}
+
+@keyframes busFlow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.bus-pulse-flow {
+  animation: busFlow 1.1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
